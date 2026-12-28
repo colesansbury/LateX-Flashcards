@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maths flashcards</title>
+<meta name="claude:search" content="A dark, blackboard-styled flashcard app for maths revision. Make modules, split them into subsections, and add cards with a front and back; ordinary typing such as x^2 or int_0^1 is drawn as LaTeX while you type. Modules and subsections can be dragged into any order. A module can count down the days to its exam. Tick the subsections to revise and type what you think is on the back, flip the card to compare, open a chat with Claude about the card, and work through the deck with spaced repetition, like Anki or Quizlet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="top"><button id="back" class="ghost" type="button" aria-label="Back" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="backTo"></span></button><span id="sync" role="status"></span><claude-share></claude-share></header>
+<p id="notice" role="status" hidden></p>
+<main id="app" tabindex="-1"><p class="loading">Opening your cards…</p></main>
+<section id="chat" aria-labelledby="chatTitle" hidden>
+  <div class="row"><h2 id="chatTitle">Claude explanation</h2><i></i><button type="button" class="ghost" id="chatClose">Close</button></div>
+  <div id="log" role="log" aria-label="Chat about this card"></div>
+  <div id="ideas"></div>
+  <p id="chatWarn" class="warn" role="alert" hidden></p>
+  <form id="askForm"><textarea id="askIn" rows="2" aria-label="Your question about this card" placeholder="Ask about this card" writingsuggestions="false"></textarea><button class="main" id="askSend">Ask</button></form>
+  <p class="fine">Claude can make mistakes. Questions count towards your Claude usage.</p>
+</section>
+
+<dialog id="nameDlg" aria-labelledby="nameTitle"><form id="nameForm">
+  <h2 id="nameTitle"></h2>
+  <label for="nameIn">Name</label><input id="nameIn" maxlength="80" autocomplete="off" required>
+  <fieldset id="colours"><legend>Chalk colour</legend><div id="swatches"></div></fieldset>
+  <div id="examBox"><label for="examIn">Exam date (optional)</label><div class="row"><input id="examIn" type="date" min="2020-01-01" max="2099-12-31" aria-describedby="examNote"><button type="button" class="ghost" id="examClear">Remove</button></div><p id="examNote" class="soft"></p></div>
+  <p id="nameWarn" class="warn" hidden></p>
+  <div class="row end"><button type="button" id="nameDel" class="danger">Delete</button><i></i><button type="button" class="ghost" data-close>Cancel</button><button class="main" id="nameSave">Save</button></div>
+</form></dialog>
+
+<dialog id="cardDlg" aria-labelledby="cardTitle"><form id="cardForm">
+  <div class="row" id="cardBar" title="Drag to look at the cards behind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg><h2 id="cardTitle"></h2><button type="button" class="ghost" data-close>Close</button></div>
+  <label for="cardSub">Subsection</label><select id="cardSub"></select>
+  <div class="sides">
+    <div class="side"><label for="frontIn">Front</label><textarea id="frontIn" rows="3" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" writingsuggestions="false" placeholder="What is int_0^1 x^2 dx?"></textarea><div class="face" id="frontPv" aria-live="off"></div></div>
+    <div class="side"><label for="backIn">Back</label><textarea id="backIn" rows="3" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" writingsuggestions="false" placeholder="[x^3/3]_0^1 = 1/3"></textarea><div class="face" id="backPv" aria-live="off"></div></div>
+  </div>
+  <div id="keys" class="keys" role="group" aria-label="Insert maths"></div>
+  <details><summary>How to type maths</summary><div id="tips"></div></details>
+  <p id="cardWarn" class="warn" role="alert" hidden></p>
+  <div class="row end foot"><button type="button" id="cardDel" class="danger">Delete</button><i></i><button type="submit" value="close" id="saveClose">Save</button><button type="submit" value="more" class="main" id="saveMore">Save and add another</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button" class="ghost">Undo</button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="math.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
